@@ -6,7 +6,7 @@ description="Pacman initialization script"
 
 depend() {
 	use net
-	need haveged gnupg-mount
+	need gnupg-mount
 }
 
 start() {
