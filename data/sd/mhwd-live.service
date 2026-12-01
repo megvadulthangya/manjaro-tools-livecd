@@ -1,6 +1,7 @@
 [Unit]
 Description=LiveMedia MHWD Script
 Before=systemd-user-sessions.service
+Before=pacman-init.service
 
 [Service]
 Type=oneshot
