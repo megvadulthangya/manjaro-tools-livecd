@@ -1,3 +1,4 @@
+
 [Unit]
 Description=Initialize Pacman keyring
 Requires=etc-pacman.d-gnupg.mount
@@ -6,6 +7,7 @@ After=etc-pacman.d-gnupg.mount
 [Service]
 Type=oneshot
 RemainAfterExit=yes
+ExecStartPre=/usr/bin/touch /etc/pacman.d/mirrorlist
 ExecStart=/usr/bin/pacman-key --init
 ExecStart=/usr/bin/pacman-key --populate archlinux manjaro
 
