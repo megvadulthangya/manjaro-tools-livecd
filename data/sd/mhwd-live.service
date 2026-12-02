@@ -5,6 +5,7 @@ Before=pacman-init.service
 
 [Service]
 Type=oneshot
+ExecStartPre=/usr/bin/touch /etc/pacman.d/mirrorlist
 ExecStart=/usr/bin/mhwd-live
 
 [Install]
