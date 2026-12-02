@@ -1,0 +1,10 @@
+#!/bin/bash
+
+# Only handle connectivity state changes.
+[[ "${2:-}" == "connectivity-change" ]] || exit 0
+
+# Start mirror ranking only when full Internet access is available.
+[[ "${CONNECTIVITY_STATE:-}" == "FULL" ]] || exit 0
+
+# Start asynchronously; do not block NetworkManager.
+ /usr/bin/systemctl --no-block start mirrors-live.service
