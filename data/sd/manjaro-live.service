@@ -1,10 +1,7 @@
 [Unit]
-Description=LiveMedia Config Script
-Before=systemd-user-sessions.service
+Description=LiveMedia Pacman mirror ranking script
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/manjaro-live
-
-[Install]
-WantedBy=multi-user.target
+RemainAfterExit=yes
+ExecStart=/usr/bin/pacman-mirrors -f 5
