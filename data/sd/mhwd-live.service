@@ -1,7 +1,6 @@
 [Unit]
 Description=LiveMedia MHWD Script
-Requires=pacman-init.service
-After=pacman-init.service
+Before=systemd-user-sessions.service
 Before=display-manager.service
 
 [Service]
@@ -9,4 +8,4 @@ Type=oneshot
 ExecStart=/usr/bin/mhwd-live
 
 [Install]
-WantedBy=graphical.target
+WantedBy=multi-user.target
